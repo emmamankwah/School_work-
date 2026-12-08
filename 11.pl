@@ -14,12 +14,12 @@ foreach my $time (@times) {
 
     $total += $time;
 
-    if ($time < $fastest) {
-        $fastest = $time;
+    if ($slowest < $time) {
+        $slowest = $time;
     }
 
-    if ($time > $slowest) {
-        $slowest = $time;
+    if ($fastest > $time) {
+        $fastest = $time;
     }
 }
 
@@ -33,6 +33,7 @@ printf "Total Time: %.2f seconds\n", $total;
 
 printf "Average Time: %.2f seconds\n", $average;
 
-printf "Fastest Time: %.2f seconds\n", $fastest;
+printf "Fastest Time: %.2f seconds\ns", $fastest;
 
 printf "Slowest Time: %.2f seconds\n", $slowest;
+print "Number of Runners: ", scalar @times, "\n";
